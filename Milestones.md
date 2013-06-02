@@ -16,7 +16,7 @@ Refactor _SoundTools_ in order to separate the functionality defined there in se
 
 ***
 
-Milestone 4.0 **current**
+**Milestone 4.0 current**
 * Introduce a dependency injection resolver (container) on framework level thus making _Soundfingerprinting_ a completely separate and ready-to-use library 
 * Change audio proxy from _Bass_ (which frankly speaking is awesome) to _NAudio_ or similar. Reason - licencing
 * Release sound fingerprinting library as a _NuGet_ package, in order for others to be able to freely use it
