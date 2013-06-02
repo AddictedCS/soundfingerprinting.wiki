@@ -15,3 +15,6 @@ The implemented algorithm can be used in a variety of different types of applica
 The source code is still in an experimental phase. Currently, I'm working on compiling a set of developed services to a easy to use assembly.
 
 If you do have any questions and/or propositions related to library structure, feel free to open issues, or contact me directly.
+
+* [Project Milestone](https://github.com/AddictedCS/soundfingerprinting/wiki/Milestones)
+* [Duplicate Audio File Detector](https://github.com/AddictedCS/soundfingerprinting/wiki/Duplicate-Audio-Files-Detector) demo application
