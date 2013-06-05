@@ -30,6 +30,8 @@ Milestone 3.0 reached
 * Adjust the parameters for fastest retrieval (and better recognition rate)
 * Develop duplicates detector application using the implemented algorithm. Adjust it s.t. similar audio files are detected
 * Move from _Exocortex_ to _FFTW_ (FFT algorithm). _FFTW_ is much faster.
+* Split Fingerprinting algorithms into separate service classes, in order to achieve high cohesion and loose coupling between components that are responsible for building and querying the fingerprinting system
+* Introduce fluent API to those services that can be configured in a multitude of different ways
 
 ***
 
