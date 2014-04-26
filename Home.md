@@ -16,7 +16,7 @@ NAudio comes as the default library, mainly because of the licensing concerns. B
 ```
 ### Storages
 SoundFingerprinting provides 3 storages for your needs:
-* InMemoryModelService - default one, non-persistent storage
+* <code>InMemoryModelService</code> - default one, non-persistent storage
 * [SoundFingerprinting.SQL](https://www.nuget.org/packages/SoundFingerprinting.SQL) - via <code>SqlModelService</code> class
 * [SoundFingerprinting.MongoDb](https://www.nuget.org/packages/SoundFingerprinting.MongoDb) - via <code>MongoDbModelService</code> class.
 
