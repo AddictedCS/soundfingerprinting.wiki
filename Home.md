@@ -1,5 +1,3 @@
-### Summary
-Welcome to the Sound Fingerprinting Wiki!
 ### Audio Services
 SoundFingeprinting framework provides 2 integrations with audio libraries:
 * [SoundFingerprinting.Audio.NAudio](https://www.nuget.org/packages/SoundFingerprinting.Audio.NAudio), via <code>NAudioService</code> class
