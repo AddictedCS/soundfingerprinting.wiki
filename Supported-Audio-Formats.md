@@ -10,7 +10,7 @@ To use `FFmpegAudioService` you need to have it installed on the machine that fi
     * Debian - `apt-get install ffmpeg`
     * MacOS - `brew install ffmpeg`
 
-[SoundFingerprinting.Emy][nuget-emy] is free for non-commercial use. Please contact sergiu@emysound.com for details.
+   [SoundFingerprinting.Emy][nuget-emy] is free for non-commercial use. Please contact sergiu@emysound.com for details.
 
 3. Deprecated `NAudioService` suitable for the Windows environment only. Available via [SoundFingerprinting.Audio.NAudio][naudio] NuGet package. Provides support for *.mp3* audio file processing. MIT licensed.
 
