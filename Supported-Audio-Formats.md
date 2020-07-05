@@ -2,7 +2,7 @@
 
 Below are implementations of `IAudioService` that is used to read audio samples before fingerprinting the content.
 
-1. `SoundFingerprintingAudioService` comes bundled with the core [SoundFingerprinting][core] library. It supports only [WAV][wav-format] files at the input. This implementation is known to [alias][aliasing] the audio signal during downsampling. Use this implementation only in testing environments. Supported on any OS. MIT licensed.
+1. `SoundFingerprintingAudioService` comes bundled with the core [SoundFingerprinting][core] library. It supports only [WAV][wav-format] files at the input. This implementation is known to [alias][aliasing] the audio signal during downsampling. Use this implementation only in testing environments. Supported in any OS. MIT licensed.
 
 2. `FFmpegAudioService` comes bundled with [SoundFingerprinting.Emy][nuget-emy] package. Best suited for the production environment due to speed and accuracy. It provides ways to read audio from any format that is supported by [FFmpeg][ffmpeg] (that is almost any known format). It is also able to extract audio tracks directly from video files. 
 To use `FFmpegAudioService` you need to have it installed on the machine that fingerprints the files:
