@@ -6,7 +6,7 @@ Below are implementations of `IAudioService` that is used to read audio samples 
 
 2. `FFmpegAudioService` comes bundled with [SoundFingerprinting.Emy][nuget-emy] package. Best suited for the production environment due to speed and accuracy. It provides ways to read audio from any format that is supported by [FFmpeg][ffmpeg] (that is almost any known format). It is also able to extract audio tracks directly from video files. 
 To use `FFmpegAudioService` you need to have it installed on the machine that fingerprints the files:
-    * Windows - [download][ffmpeg-download] FFmpeg libraries for either x64 or x86 platform. Select `4.2.2` version with `Shared` linking. Place the files alongside your executable in the following folder: `FFmpeg\bin\x64` or `FFmpeg\bin\x86`.
+    * Windows - [download][ffmpeg-download] FFmpeg libraries for x64 platform. Place the files alongside your executable in the following folder: `FFmpeg\bin\x64`.
     * Debian - `apt-get install ffmpeg`
     * MacOS - `brew install ffmpeg`
 
