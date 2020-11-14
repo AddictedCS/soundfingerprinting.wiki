@@ -21,6 +21,6 @@ To use `FFmpegAudioService` you need to have it installed on the machine that fi
 [aliasing]: https://emysound.com/blog/open-source/2020/06/12/how-audio-fingerprinting-works#aliasing
 [nuget-emy]: https://www.nuget.org/packages/SoundFingerprinting.Emy
 [ffmpeg]: http://ffmpeg.org
-[ffmpeg-download]: https://ffmpeg.zeranoe.com/builds
+[ffmpeg-download]: https://github.com/BtbN/FFmpeg-Builds/releases/download/autobuild-2020-10-31-12-32/ffmpeg-N-99816-g3da35b7cc7-win64-gpl-shared.zip
 [naudio]: https://www.nuget.org/packages/SoundFingerprinting.Audio.NAudio
 [bass]: https://www.nuget.org/packages/SoundFingerprinting.Audio.Bass
