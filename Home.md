@@ -1,23 +1,11 @@
-### Audio Services
-SoundFingeprinting framework provides 2 integrations with audio libraries:
-* [SoundFingerprinting.Audio.NAudio](https://www.nuget.org/packages/SoundFingerprinting.Audio.NAudio), via <code>NAudioService</code> class
-* [SoundFingerprinting.Audio.Bass](https://www.nuget.org/packages/SoundFingerprinting.Audio.Bass), via <code>BassAudioService</code> class.
+## About Emy
+**[How to Insert/Query Emy storage][insert-query]**
 
-NAudio comes as the default library, mainly because of the licensing concerns. Bass is a more advanced and reliable counterpart, though its not free. Please check their [homepage](http://www.un4seen.com) before using it. In case you have Bass registration key you can specify it in SoundFingerprinting framework by adding them in your application configuration file:
+**[Supported Audio Formats][audio-formats]**
 
-```xml
-<configuration>
-  <configSections>
-    <section name="BassConfigurationSection" type="SoundFingerprinting.Audio.Bass.BassConfigurationSection, SoundFingerprinting.Audio.Bass" />
-  </configSections>
+**[Converage Information][coverage-info]**
 
-  <BassConfigurationSection email = "email" registrationKey = "registration-key" />
-</configuration>
-```
-### Storages
-SoundFingerprinting provides 3 storages for your needs:
-* <code>InMemoryModelService</code> - default one, non-persistent storage.
-* [SoundFingerprinting.Solr](https://www.nuget.org/packages/SoundFingerprinting.Solr) - via <code>SolrModelService</code> class.
-* [SoundFingerprinting.SQL](https://www.nuget.org/packages/SoundFingerprinting.SQL) - via <code>SqlModelService</code> class.
-* [SoundFingerprinting.MongoDb](https://www.nuget.org/packages/SoundFingerprinting.MongoDb) - via <code>MongoDbModelService</code> class (not ready).
 
+[insert-query]: https://github.com/AddictedCS/soundfingerprinting/wiki/Insert-and-Query
+[audio-formats]: https://github.com/AddictedCS/soundfingerprinting/wiki/Supported-Audio-Formats
+[coverage-info]: https://github.com/AddictedCS/soundfingerprinting/wiki/Different-Types-of-Coverage
