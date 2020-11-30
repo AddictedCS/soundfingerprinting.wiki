@@ -1,4 +1,4 @@
-### How to insert a list of tracks into Emy storage.
+## How to insert a list of tracks into Emy storage.
 
 First thing, you need to start [Docker][emy-docker] container for Emy.
 ```bash
@@ -32,6 +32,9 @@ namespace Emy.Test
 
     class Program
     {
+        private static readonly EmyModelService ModelService = EmyModelService.NewInstance("localhost", 3399);
+        private static readonly IAudioService AudioService = new FFmpegAudioService();
+        
         static async Task Main(string[] args)
         {
             if (args.Length < 1)
@@ -40,13 +43,11 @@ namespace Emy.Test
                 return;
             }
             
-            var modelService = EmyModelService.NewInstance("localhost", 3399);
+            
             var directory = args[0];
-
-            var audioService = new FFmpegAudioService();
             foreach (string file in Directory.GetFiles(directory))
             {
-                if (modelService.ReadTrackById(file) != null)
+                if (ModelService.ReadTrackById(file) != null)
                 {
                     Console.WriteLine($"We've already inserted {file}. Skipping.");
                     continue;
@@ -57,10 +58,10 @@ namespace Emy.Test
                     .Instance
                     .BuildFingerprintCommand()
                     .From(file)
-                    .UsingServices(audioService)
+                    .UsingServices(AudioService)
                     .Hash();
 
-                modelService.Insert(track, hashes);
+                ModelService.Insert(track, hashes);
                 Console.WriteLine($"Inserted {file} with {hashes.Count} fingerprints.");
             }
         }
@@ -83,7 +84,40 @@ dotnet Emy.Test.dll <PATH_TO_DIRECTORY_WITH_AUDIO_FILES>
 You can navigate into Tracks tab in http://localhost:3340 and check if the files are getting inserted.
 
 ### FAQ
-We are using FFmpegAudioService in this example since it's the best decoding and downsampling implementation. For those who don't know [ffmpeg][https://ffmpeg.org] is an external library that has to be installed on the running machine. Installation steps can be found here:  
+We are using `FFmpegAudioService` in this example since it's the best decoding and downsampling implementation. For those who don't know [ffmpeg][ffmpeg] is an external library that has to be installed on the running machine. Installation steps can be found [here][ffmpeg-install].
+
+## How to Query
+Similar to insertion, in order to query you can use the following code snippet.
+
+```csharp
+static async Task Query(string pathToQueryFile)
+{
+    var result = await QueryCommandBuilder.Instance
+        .BuildQueryCommand()
+        .From(pathToQueryFile)
+        .UsingServices(ModelService, AudioService)
+        .Query();
+
+    if (result.ContainsMatches)
+    {
+        foreach (var entry in result.ResultEntries)
+        {
+            if (entry.Confidence > 0.3)
+            {
+                Console.WriteLine($"Found {entry.Track.Id} with coverage {entry.RelativeCoverage}");
+                Console.WriteLine($"Query match starts at: {entry.QueryMatchStartsAt:0.00}");
+                Console.WriteLine($"Track match starts at: {entry.TrackMatchStartsAt:0.00}");
+
+                ModelService.RegisterMatches(new []{entry}, new Dictionary<string, string>());
+            }
+        }
+    }
+}
+```
+
+Note how we register the match by calling `RegisterMatches`. This will persist match information in Emy storage. Navigate to http://localhost:3340 Matches tab to view latest query matches.
 
 [emy-docker]: https://hub.docker.com/repository/docker/addictedcs/soundfingerprinting.emy
 [emy-nuget]: https://www.nuget.org/packages/SoundFingerprinting.Emy
+[ffmpeg]: https://ffmpeg.org
+[ffmpeg-install]: https://github.com/AddictedCS/soundfingerprinting/wiki/Supported-Audio-Formats
