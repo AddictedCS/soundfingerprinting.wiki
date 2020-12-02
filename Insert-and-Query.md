@@ -26,6 +26,7 @@ namespace Emy.Test
     using System;
     using System.IO;
     using System.Threading.Tasks;
+    using SoundFingerprinting.Audio;
     using SoundFingerprinting.Builder;
     using SoundFingerprinting.Data;
     using SoundFingerprinting.Emy;
