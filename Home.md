@@ -1,7 +1,9 @@
 ## Documentation
 
 **[How to Insert/Query Emy storage][insert-query]**
+
 **[Supported Audio Formats][audio-formats]**
+
 **[Converage Information][coverage-info]**
 
 
