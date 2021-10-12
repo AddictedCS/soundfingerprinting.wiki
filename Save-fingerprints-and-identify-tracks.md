@@ -42,7 +42,7 @@ foreach(var entry in queryResult.ResultEntries)
 ##### Filtering false positives
 False positives are entries that matched even though they should not have had.
 This happens due to the nature of the approximate near neighbor algorithm employed in identifying similar fingerprints.
-There are various ways you can filter them depending upon your use case.
+There are various ways you can filter them depending on your use case.
 
 * `TrackCoverageWithPermittedGapsLength >= 5d` - consider matches that covered at least 5 seconds in the matched track. Good for general-purpose dataset.
 * `TrackRelativeCoverage >= 0.4` - consider matches that covered at least 20% of the matched track (i.e., for 30 seconds track, that would be 12 seconds. Suitable for a dataset of ads.
