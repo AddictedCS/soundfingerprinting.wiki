@@ -3,6 +3,7 @@
 * **Create and identify tracks with SoundFingerprinting**
    * [Create fingerprints][generate-fingerprints]
    * [Save fingerprints and identify tracks][save-and-identify]
+   * [Query configuration options][query-configuration-options]
 
 * **Storage options for the fingerprints**
   * [Emy storage][insert-query]
@@ -18,4 +19,5 @@
 [insert-query]: https://github.com/AddictedCS/soundfingerprinting/wiki/Insert-and-Query
 [audio-formats]: https://github.com/AddictedCS/soundfingerprinting/wiki/Audio-Services
 [realtime-query]: https://github.com/AddictedCS/soundfingerprinting/wiki/Realtime-Query
+[query-configuration-options]: https://github.com/AddictedCS/soundfingerprinting/wiki/Query-Configuration
 [coverage-info]: https://github.com/AddictedCS/soundfingerprinting/wiki/Different-Types-of-Coverage
