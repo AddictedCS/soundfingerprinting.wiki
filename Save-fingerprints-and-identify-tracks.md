@@ -40,8 +40,11 @@ foreach(var entry in queryResult.ResultEntries)
 ```
 
 Similar to fingerprinting command, you can parameterize fingerprints creation for your query.
-By default, the algorithm will use `DefaultQueryConfiguration` class to configure your query command.
-The list of query configuration options is much wider, you can read about them here: [Query Configuration][query-configuration]
+By default, the algorithm will use `DefaultQueryConfiguration` class to configure your query command, and `SoundFingerprintingAudioService` to read samples from the provided file.
+The list of query configurations is quite large, covering a wide variety of scenarios. 
+Check [Query Configuration][query-configuration] page for details.
+To be able to generate query fingerprints from various file formats, check [Audio Services][audio-services] page.
 
 [query-configuration]: https://github.com/AddictedCS/soundfingerprinting/wiki/Query-Configuration
 [emy-storage]: https://github.com/AddictedCS/soundfingerprinting/wiki/Emy-Storage
+[audio-services]: https://github.com/AddictedCS/soundfingerprinting/wiki/Audio-Services
