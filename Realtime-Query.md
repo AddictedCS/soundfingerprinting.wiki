@@ -40,7 +40,10 @@ Make sure the audio samples adhere to the format required by the algorithm: mono
 
 Notice how we pass a `SuccessCallback` to capture successful matches and `ResultEntryFilter` to filter false positives. 
 
-To make it easier below is a short example of a program that creates a `RealtimeQueryCommand` with audio samples comming from the microphone.
+### Capture real-time data from the microphone
+To make it easier below is a short example of a program that creates a `RealtimeQueryCommand` with audio samples coming from the microphone.
+
+To run this example you will need `NAudio v2.0.1` package that will provide means for recording.
 
 ```csharp
 
@@ -64,8 +67,8 @@ class Program
         _ = GetBestMatchForStream(realtimeSource, modelService, tokenSource.Token);
 
         Console.WriteLine("Press any key to cancel.");
-        tokenSource.Cancel();
         Console.ReadKey();
+        tokenSource.Cancel();
     }
 
     /**
@@ -140,5 +143,9 @@ class Program
     }
 }
 ```
+Since samples are captured in an event-driven way, an adapter class `BlockingRealtimeCollection` is provided to facilitate their consumption via `IAsyncEnumerable`.
+
+### Configuration options for RealtimeQueryCommand.
+
 
 [async-enumerable]: https://docs.microsoft.com/en-us/archive/msdn-magazine/2019/november/csharp-iterating-with-async-enumerables-in-csharp-8
