@@ -6,7 +6,7 @@
    * [Query configuration options][query-configuration-options]
 
 * **Storage options for the fingerprints**
-  * [Emy storage][insert-query]
+  * [Emy storage][emy-storage]
 
 * **Advanced features**
   * [Supported Audio Formats][audio-formats]
@@ -16,7 +16,7 @@
 
 [generate-fingerprints]: https://github.com/AddictedCS/soundfingerprinting/wiki/Generate-Audio-Fingerprints-with-SoundFingerprinting
 [save-and-identify]: https://github.com/AddictedCS/soundfingerprinting/wiki/Save-fingerprints-and-identify-tracks
-[insert-query]: https://github.com/AddictedCS/soundfingerprinting/wiki/Insert-and-Query
+[emy-storage]: https://github.com/AddictedCS/soundfingerprinting/wiki/Emy-Storage
 [audio-formats]: https://github.com/AddictedCS/soundfingerprinting/wiki/Audio-Services
 [realtime-query]: https://github.com/AddictedCS/soundfingerprinting/wiki/Realtime-Query
 [query-configuration-options]: https://github.com/AddictedCS/soundfingerprinting/wiki/Query-Configuration
