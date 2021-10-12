@@ -1,12 +1,21 @@
 ## Documentation
 
-**[How to Insert/Query Emy storage][insert-query]**
+* **Create and identify tracks with SoundFingerprinting**
+   * [Create fingerprints][generate-fingerprints]
+   * [Save fingerprints and identify tracks][save-and-identify]
 
-**[Supported Audio Formats][audio-formats]**
+* **Storage options for the fingerprints**
+  * [Emy storage][insert-query]
 
-**[Converage Information][coverage-info]**
+* **Advanced features**
+  * [Supported Audio Formats][audio-formats]
+  * [Querying from realtime sources][realtime-query] 
+  * [Describing Coverage object][coverage-info]
+ 
 
-
+[generate-fingerprints]: https://github.com/AddictedCS/soundfingerprinting/wiki/Generate-Audio-Fingerprints-with-SoundFingerprinting
+[save-and-identify]: https://github.com/AddictedCS/soundfingerprinting/wiki/Save-fingerprints-and-identify-tracks
 [insert-query]: https://github.com/AddictedCS/soundfingerprinting/wiki/Insert-and-Query
 [audio-formats]: https://github.com/AddictedCS/soundfingerprinting/wiki/Audio-Services
+[realtime-query]: https://github.com/AddictedCS/soundfingerprinting/wiki/Realtime-Query
 [coverage-info]: https://github.com/AddictedCS/soundfingerprinting/wiki/Different-Types-of-Coverage
