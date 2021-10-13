@@ -1,4 +1,4 @@
-## Capture real-time data from the microphone
+## Capture real-time data from a recording device
 To learn more about `RealtimeQueryCommand`, below is a short example of a program that queries the underlying `IModelService` using samples captured over the microphone.
 
 To run this example, you will need [NAudio][naudio-package] package that provides means for recording.
