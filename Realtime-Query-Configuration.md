@@ -9,6 +9,6 @@
 * `ErrorCallback` - callback invoked on an error. The command will continue to execute even when an error occurs. To alert the developer this callback will be invoked.
 * `RestoredAfterErrorCallback` - when the command recovers from an error, restore callback will be invoked.
 
-There are more properties marked with `Experimental` flag. Those are not listed here and are subject to change in the future.
+There are more properties marked with **Experimental** flag. Those are not listed here and are subject to change in the future.
 
 [query-configuration-options]: https://github.com/AddictedCS/soundfingerprinting/wiki/Query-Configuration
