@@ -1,7 +1,7 @@
 ## Capture real-time data from the microphone
-To make it easier below is a short example of a program that creates a `RealtimeQueryCommand` with audio samples coming from the microphone.
+To learn more about `RealtimeQueryCommand`, below is a short example of a program that queries the underlying `IModelService` using samples captured over the microphone.
 
-To run this example you will need [NAudio][naudio-package] package that will provide means for recording.
+To run this example, you will need [NAudio][naudio-package] package that provides means for recording.
 
 ```csharp
 
@@ -31,7 +31,7 @@ class Program
 
     /**
      * Since NAudio microphone recording is based on event-driven architecture we will push
-     * recorded samples into a blocking collection, that will be consumed by RealtimeQueryCommand
+     * recorded samples into a blocking collection, that RealtimeQueryCommand will consume
      * Typical producer-consumer pattern.
      */
     static void RecordMicNAudio()
