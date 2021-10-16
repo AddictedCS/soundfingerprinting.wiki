@@ -47,5 +47,8 @@ Notice how in the above example raw wave file was specified at the input.
 If you want to provide an mp3, ogg, ts, or any other format you will need to initialize a different audio service depending on your needs.
 More information about supported audio formats and services can be found here: [Audio Services][audio-services].
 
+To learn more about saving and retrieving fingerprints from storage read the following [page][save-and-identify]. 
+
 [how-it-works]: https://emysound.com/blog/open-source/2020/06/12/how-audio-fingerprinting-works.html
 [audio-services]: https://github.com/AddictedCS/soundfingerprinting/wiki/Audio-Services
+[save-and-identify]: https://github.com/AddictedCS/soundfingerprinting/wiki/Save-fingerprints-and-identify-tracks
