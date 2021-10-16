@@ -129,9 +129,12 @@ static async Task Query(string pathToQueryFile)
 
 Note how we register the match by calling `RegisterMatches`. This will persist match information in Emy storage. Navigate to http://localhost:3340/matches Matches tab to view the latest query matches.
 
+List of other available storage is available [here][other-storages].
+
 [emysound]: https://emysound.com
 [emysound-docs]: https://emysound.readme.io/reference/overview
 [emy-docker]: https://hub.docker.com/repository/docker/addictedcs/soundfingerprinting.emy
 [emy-nuget]: https://www.nuget.org/packages/SoundFingerprinting.Emy
 [ffmpeg]: https://ffmpeg.org
 [ffmpeg-install]: https://github.com/AddictedCS/soundfingerprinting/wiki/Audio-Services
+[other-storages]: https://github.com/AddictedCS/soundfingerprinting/wiki/Other-Storages
