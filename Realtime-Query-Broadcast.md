@@ -40,11 +40,15 @@ public void StartQueryingRealtimeSource(IModelService modelService, Cancellation
 ```
 
 Things to understand:
+* The data source with tracks is provided by `IModelService`. Available sources listed [here][other-storages].
 * Queries will be generated every 60 seconds, after getting captured from the source stream.
 * The query thread will continue until the cancellation token is not canceled.
 * Matches will be relative to the `DateTime.UtcNow`, to be able to correctly identify the match time relative to the universal time.
 
 To learn more about how to configure FFmpegAudioService read [here][audio-services]. 
+To learn more about available configuration options for the real-time query read [here][realtime-query-config].
 
 [emy-nuget]: https://www.nuget.org/packages/SoundFingerprinting.Emy
 [audio-services]: https://github.com/AddictedCS/soundfingerprinting/wiki/Audio-Services
+[realtime-query-config]: https://github.com/AddictedCS/soundfingerprinting/wiki/Realtime-Query-Configuration
+[other-storages]: https://github.com/AddictedCS/soundfingerprinting/wiki/Other-Storages
