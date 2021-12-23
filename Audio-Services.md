@@ -14,7 +14,7 @@ The decoding is done by instances of the following interfaces that you can speci
 
 You can implement your own class and use it in the processing pipeline if neither of these implementations meet your requirements (i.e., none of the classes can decode file format specific to your use case).
 
-### What service is suitable for you?
+## What service is suitable for you?
 
 1. `SoundFingerprintingAudioService` comes bundled with the core [SoundFingerprinting][core] library. It supports only [WAV][wav-format] files at the input. This implementation is known to [alias][aliasing] the audio signal during downsampling. Use this implementation only in testing environments. Supported in any OS. MIT licensed.
 
