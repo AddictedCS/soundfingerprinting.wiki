@@ -30,6 +30,7 @@
 [realtime-query]: https://github.com/AddictedCS/soundfingerprinting/wiki/Realtime-Query
 [query-configuration-options]: https://github.com/AddictedCS/soundfingerprinting/wiki/Query-Configuration
 [coverage-info]: https://github.com/AddictedCS/soundfingerprinting/wiki/Different-Types-of-Coverage
+[realtime-query-command]: https://github.com/AddictedCS/soundfingerprinting/wiki/Realtime-Query-Command
 [realtime-query-configuration]: https://github.com/AddictedCS/soundfingerprinting/wiki/Realtime-Query-Configuration
 [realtime-query-microphone]: https://github.com/AddictedCS/soundfingerprinting/wiki/Realtime-Query-Microphone
 [realtime-query-broadcast]: https://github.com/AddictedCS/soundfingerprinting/wiki/Realtime-Query-Broadcast
