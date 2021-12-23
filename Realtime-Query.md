@@ -41,7 +41,9 @@ Make sure the audio samples adhere to the format required by the algorithm: mono
 Notice how we pass a `SuccessCallback` to capture successful matches and `ResultEntryFilter` to filter false positives. 
 
 To view an example of real-time query command that consumes samples captured over the microphone lead to [this][realtime-query-microphone] page.
-To query a real-time broadcast stream navigate to the following page: [Realtime Query Broadcast][realtime-query-broadcast-wiki-page]
+
+To query a real-time broadcast stream navigate to the following page: [Realtime Query Broadcast][realtime-query-broadcast-wiki-page].
+
 To learn more about real-time query configuration options navigate to the following page: [Realtime query configuration options][realtime-query-configuration].
 
 [realtime-query-broadcast-wiki-page]: https://github.com/AddictedCS/soundfingerprinting/wiki/Realtime-Query-Broadcast
