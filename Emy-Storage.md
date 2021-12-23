@@ -24,7 +24,7 @@ The below program will insert a list of tracks from the specified directory into
 
 Create a new .NET Core app.
 ```bash
-dotnet new console -f netcoreapp3.1 -n Emy.Test
+dotnet new console -f net6.0 -n Emy.Test
 ```
 To install the NuGet package, navigate into the project directory `cd Emy.Test` and use the following command:
 
@@ -88,9 +88,9 @@ Compile the project (from the same Emy.Test directory).
 dotnet clean -c Release && dotnet build -c Release
 ```
 
-Now you ready to run it. Specify directory with files as a program argument.
+Now you are ready to run it. Specify the directory with files as a program argument.
 ```bash
-cd bin/Release/netcoreapp3.1
+cd bin/Release/net6.0
 dotnet Emy.Test.dll <PATH_TO_DIRECTORY_WITH_AUDIO_FILES>
 ```
 
@@ -112,11 +112,11 @@ static async Task Query(string pathToQueryFile)
 
     if (result.ContainsMatches)
     {
-        foreach (var entry in result.ResultEntries)
+        foreach (var (entry, _) in result.ResultEntries)
         {
-            if (entry.Confidence > 0.3)
+            if (entry?.Confidence > 0.3)
             {
-                Console.WriteLine($"Found {entry.Track.Id} with coverage {entry.RelativeCoverage}");
+                Console.WriteLine($"Found {entry.Track.Id} with coverage {entry.TrackRelativeCoverage}");
                 Console.WriteLine($"Query match starts at: {entry.QueryMatchStartsAt:0.00}");
                 Console.WriteLine($"Track match starts at: {entry.TrackMatchStartsAt:0.00}");
 
