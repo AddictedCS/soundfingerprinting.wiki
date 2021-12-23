@@ -94,7 +94,7 @@ public void StartQueryingRealtimeSource(CancellationToken cancellationToken)
             config.DidNotPassFilterCallback = result => Console.WriteLine($"Found {result.ResultEntries.Count()} matches, but they did not pass result entry filter.");
             return config;
         })
-        .Intercept(hashes =>
+        .InterceptHashes(hashes =>
         {
             Console.WriteLine($"Querying the source with hashes {hashes} captured at {hashes.RelativeTo:O}");
             return hashes;
