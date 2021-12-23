@@ -232,7 +232,7 @@ Since samples are captured in an event-driven way, an adapter class `BlockingRea
 
 There are more properties marked with **Experimental** flag. Those are not listed here and are subject to change in the future.
 
-[other-storages]: https://github.com/AddictedCS/soundfingerprinting/wiki/Other-Storages
+[other-storages]: https://github.com/AddictedCS/soundfingerprinting/wiki/Available-Storages
 [naudio-package]: https://www.nuget.org/packages/NAudio
 [emy-nuget]: https://www.nuget.org/packages/SoundFingerprinting.Emy
 [query-configuration-options]: https://github.com/AddictedCS/soundfingerprinting/wiki/Query-Configuration
