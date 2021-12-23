@@ -11,7 +11,7 @@
 
 * **Advanced features**
   * [Audio services][audio-formats]
-  * Realtime Query
+  * [Realtime Query Command][realtime-query-command]
     * [Querying from realtime sources][realtime-query]
     * [Query from microphone][realtime-query-microphone]
     * [Query from broadcast stream][realtime-query-broadcast]
