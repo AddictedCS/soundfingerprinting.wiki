@@ -12,7 +12,7 @@
 * **Advanced features**
   * [Audio services][audio-formats]
   * [Realtime query command][realtime-query-command]
-  * [Describing Coverage object][coverage-info]
+  * [Interpreting query results][coverage-info]
 
 * **Video fingerprinting**
   * [Create video fingerprints][video-fingerprints]
@@ -24,6 +24,6 @@
 [other-storages]: https://github.com/AddictedCS/soundfingerprinting/wiki/Available-Storages
 [audio-formats]: https://github.com/AddictedCS/soundfingerprinting/wiki/Audio-Services
 [query-configuration-options]: https://github.com/AddictedCS/soundfingerprinting/wiki/Query-Configuration
-[coverage-info]: https://github.com/AddictedCS/soundfingerprinting/wiki/Different-Types-of-Coverage
+[coverage-info]: https://github.com/AddictedCS/soundfingerprinting/wiki/Interpreting-Query-Results
 [realtime-query-command]: https://github.com/AddictedCS/soundfingerprinting/wiki/Realtime-Query-Command
 [video-fingerprints]: https://github.com/AddictedCS/soundfingerprinting/wiki/Video-Fingerprints
