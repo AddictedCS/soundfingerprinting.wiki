@@ -34,7 +34,7 @@ var fingerprints = await FingerprintCommandBuilder.Instance
                 .WithFingerprintConfig(config =>
                 {
                     // set stride between consecutive fingerprints to 1_024 samples
-                    config.Stride = new IncrementalStaticStride(1_024);
+                    config.Audio.Stride = new IncrementalStaticStride(1_024);
                     return config;
                 })
                 .Hash();
@@ -44,7 +44,7 @@ The default stride used during fingerprinting is 512, as set in the `DefaultFing
 
 #### Support for different audio formats
 Notice how in the above example raw wave file was specified at the input.
-If you want to provide an mp3, ogg, ts, or any other format you will need to initialize a different audio service depending on your needs.
+If you want to provide an `mp3`, `ogg`, `ts`, or any other format you will need to initialize a different audio service depending on your needs.
 More information about supported audio formats and services can be found here: [Audio Services][audio-services].
 
 To learn more about saving and retrieving fingerprints from storage read the following [page][save-and-identify]. 
