@@ -29,7 +29,7 @@ var queryResult = await QueryCommandBuilder.Instance
                                  .Query();
 
 // iterate over the results if any  
-foreach(var entry in queryResult.ResultEntries)
+foreach(var (entry, _) in queryResult.ResultEntries)
 {  
     // output only those tracks that matched at least seconds.
     if(entry.TrackCoverageWithPermittedGapsLength >= 5d) 
