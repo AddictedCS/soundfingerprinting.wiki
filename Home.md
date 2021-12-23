@@ -11,11 +11,7 @@
 
 * **Advanced features**
   * [Audio services][audio-formats]
-  * [Realtime Query Command][realtime-query-command]
-    * [Querying from realtime sources][realtime-query]
-    * [Query from microphone][realtime-query-microphone]
-    * [Query from broadcast stream][realtime-query-broadcast]
-    * [Realtime query configuration options][realtime-query-configuration]
+  * [Realtime query command][realtime-query-command]
   * [Describing Coverage object][coverage-info]
 
 * **Video fingerprinting**
