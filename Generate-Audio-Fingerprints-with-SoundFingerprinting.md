@@ -43,6 +43,7 @@ var fingerprints = await FingerprintCommandBuilder.Instance
 ```
 
 The default stride used during fingerprinting is 512, as set in the `DefaultFingerprintConfiguration` class. 
+The full list of query configuration options can be found [here][query-command-config-page].
 
 #### Support for different audio formats
 Notice how the above example raw wave file was specified at the input.
@@ -54,3 +55,4 @@ Read the following [page][save-and-identify] to learn more about saving and retr
 [how-it-works]: https://emysound.com/blog/open-source/2020/06/12/how-audio-fingerprinting-works.html
 [audio-services]: https://github.com/AddictedCS/soundfingerprinting/wiki/Audio-Services
 [save-and-identify]: https://github.com/AddictedCS/soundfingerprinting/wiki/Save-fingerprints-and-identify-tracks
+[query-command-config-page]: https://github.com/AddictedCS/soundfingerprinting/wiki/Query-Configuration
