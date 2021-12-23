@@ -62,4 +62,4 @@ Check the [Audio Services][audio-services] page to generate query fingerprints f
 [query-configuration]: https://github.com/AddictedCS/soundfingerprinting/wiki/Query-Configuration
 [emy-storage]: https://github.com/AddictedCS/soundfingerprinting/wiki/Emy-Storage
 [audio-services]: https://github.com/AddictedCS/soundfingerprinting/wiki/Audio-Services
-[realtime-query]: https://github.com/AddictedCS/soundfingerprinting/wiki/Realtime-Query
+[realtime-query]: https://github.com/AddictedCS/soundfingerprinting/wiki/Realtime-Query-Command
