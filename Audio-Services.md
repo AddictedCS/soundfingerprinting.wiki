@@ -1,6 +1,20 @@
-#### What audio service is suitable for you?
+## Decoding various audio/video formats
+The very first thing that `SoundFingerprinting` library does in the processing pipeline, it decodes audio samples (or video frames) from the underlying media file. It has to extract `AudioSamples` for audio fingerprints (or `Frames` for video fingerprints).
 
-Below are implementations of `IAudioService` that is used to read audio samples before fingerprinting the content.
+The decoding is done by instances of the following interfaces that you can specify in the `UsingServices` method overload during fingerprint creation or querying:
+* `IAudioService` - used for audio fingerprinting.
+  * `SoundFingerprintingAudioService`
+  * `FFmpegAudioService`
+  * `NAudioService`
+  * `BassAudioService`
+* `IVideoService` - used for video fingerprinting.
+  * `FFmpegAudioService`
+* `IMediaService` - used for both audio and video fingerprinting.
+  * `FFmpegAudioService`
+
+You can implement your own class and use it in the processing pipeline if neither of these implementations meet your requirements (i.e., none of the classes can decode file format specific to your use case).
+
+### What service is suitable for you?
 
 1. `SoundFingerprintingAudioService` comes bundled with the core [SoundFingerprinting][core] library. It supports only [WAV][wav-format] files at the input. This implementation is known to [alias][aliasing] the audio signal during downsampling. Use this implementation only in testing environments. Supported in any OS. MIT licensed.
 
