@@ -7,8 +7,8 @@ QueryCommandBuilder.Instance
         .From(new AudioSamples(match, "cnn", 5512))
         .WithQueryConfig(config =>
         {
-            config.AllowMultipleMatchesOfTheSameTrackInQuery = true;
-            config.PermittedGap = 3d;
+            config.Audio.AllowMultipleMatchesOfTheSameTrackInQuery = true;
+            config.Audio.PermittedGap = 3d;
             return config;
         })
         .UsingServices(modelService)
