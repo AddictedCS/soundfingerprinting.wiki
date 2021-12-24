@@ -14,9 +14,24 @@ docker run -d -p 3399:3399 -p 3340:3340 addictedcs/soundfingerprinting.emy:lates
 ```
 Once it is started, you can access the dashboard at the following address: http://localhost:3340.
 
-![](https://i.imgur.com/lhqUY74.png)
+![Emysound home page](https://imgur.com/6BM6SuN.png)
 
 The Swagger for the JSON API that Emy offers is available on http://localhost:3340/docs.
+
+The next thing you can do is insert tracks, using the tracks page.
+
+![Tracks page](https://imgur.com/FXiHoK2.png)
+
+Once inserted, you can start monitoring external broadcasts using the streams page.
+By enabling the checkbox **Save audio for matches playback**, Emy will store matched regions that you will be able to playback on the Query Match Page.
+
+![Streams page](https://imgur.com/Qc9wKYV.png)
+
+Query matches page will show all matches that happened on any particular stream.
+
+![Query matches page](https://imgur.com/b8S6um7.png)
+
+## Programmatic .NET insert and query Emy storage
 
 ### Inserting tracks into Emy
 
@@ -130,6 +145,10 @@ static async Task Query(string pathToQueryFile)
 Note how we register the match by calling `RegisterMatches`. This will persist match information in Emy storage. Navigate to http://localhost:3340/matches Matches tab to view the latest query matches.
 
 List of other available storage is available [here][other-storages].
+
+### JSON interface
+You can use **Emy** according to your scenario by taking advantage of its rich API interface available on http://localhost:3340/docs.
+The description of the available methods can be viewed here: https://emysound.readme.io
 
 [emysound]: https://emysound.com
 [emysound-docs]: https://emysound.readme.io/reference/overview
