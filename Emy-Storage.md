@@ -146,7 +146,7 @@ Note how we register the match by calling `RegisterMatches`. This will persist m
 
 List of other available storage is available [here][other-storages].
 
-### JSON interface
+## JSON interface
 You can use **Emy** according to your scenario by taking advantage of its rich API interface available on http://localhost:3340/docs.
 The description of the available methods can be viewed here: https://emysound.readme.io
 
