@@ -1,5 +1,5 @@
 ## Save and query
-### Save
+### Save fingerprints
 Once you've generated the fingerprints you have to store them for later retrieval.
 SoundFingerprinting package comes bundled with in-memory storage that can be used for testing purposes and other small projects.
 ```csharp
