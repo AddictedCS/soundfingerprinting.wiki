@@ -46,6 +46,7 @@ The following properties **must have the same values** during fingerprinting and
 * `SampleRate` - sample rate to downsample the input audio, before extracting log-spectrum of a specific `FrequencyRange`. Ignored by video fingerprinting.
 * `HashingConfig` - min-hash schema hashing configuration. Since we are not operating in geometric space, instead of making random projections (standard LSH usage), we will apply random _set permutations_ known as min-hashing as our LSH schema. The configuration options for min-hash are defined in this class.
 * `GaussianBlurConfiguration` - gaussian blur to use before generating the fingerprint. You can think of this parameter as a smoothing mechanism that helps in ignoring processing artifacts (a simple de-noising mechanism). Defaults: Audio = None, Video = (`Kernel=5`, `Sigma=1.5`).
+* `FrameNormalizationTransform` - image normalization applied before hashing and gaussian blur. Defaults: Audio = `LogSpectrumNormalization`, Video = None.
  
 ### Query Configuration options
 By default `DefaultQueryConfiguration` class is used to provide parameters for fingerprints generation and matches.
