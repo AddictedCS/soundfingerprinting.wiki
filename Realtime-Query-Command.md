@@ -235,5 +235,5 @@ There are more properties marked with **Experimental** flag. Those are not liste
 [other-storages]: https://github.com/AddictedCS/soundfingerprinting/wiki/Available-Storages
 [naudio-package]: https://www.nuget.org/packages/NAudio
 [emy-nuget]: https://www.nuget.org/packages/SoundFingerprinting.Emy
-[query-configuration-options]: https://github.com/AddictedCS/soundfingerprinting/wiki/Query-Configuration
+[query-configuration-options]: https://github.com/AddictedCS/soundfingerprinting/wiki/Algorithm-Configuration
 [async-enumerable]: https://docs.microsoft.com/en-us/archive/msdn-magazine/2019/november/csharp-iterating-with-async-enumerables-in-csharp-8
