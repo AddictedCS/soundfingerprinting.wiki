@@ -3,7 +3,7 @@
 * **Create and identify tracks with SoundFingerprinting**
    * [Create fingerprints][generate-fingerprints]
    * [Store fingerprints and identify tracks][save-and-identify]
-   * [Query configuration options][query-configuration-options]
+   * [Algorithm configuration][query-configuration-options]
 
 * **Storage options for the fingerprints**
   * [Emy storage][emy-storage] 
