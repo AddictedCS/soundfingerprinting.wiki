@@ -64,5 +64,5 @@ Read the following [page][save-and-identify] to learn more about saving and retr
 [how-it-works]: https://emysound.com/blog/open-source/2020/06/12/how-audio-fingerprinting-works.html
 [audio-services]: https://github.com/AddictedCS/soundfingerprinting/wiki/Audio-Services
 [save-and-identify]: https://github.com/AddictedCS/soundfingerprinting/wiki/Save-fingerprints-and-identify-tracks
-[query-command-config-page]: https://github.com/AddictedCS/soundfingerprinting/wiki/Query-Configuration
+[query-command-config-page]: https://github.com/AddictedCS/soundfingerprinting/wiki/Algorithm-Configuration
 [video-fingerprints-page]: https://github.com/AddictedCS/soundfingerprinting/wiki/Video-Fingerprints
