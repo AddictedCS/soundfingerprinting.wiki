@@ -7,20 +7,29 @@ Like human fingerprints that uniquely identify a person, audio fingerprints can 
 Below is a short snippet that generates audio fingerprints from an audio file.
 
 ```csharp
-string path = "chopin_short.wav";
-var fingerprints = await FingerprintCommandBuilder.Instance
-                .BuildFingerprintCommand()
-                .From(path)
-                .Hash();
+public async Task CreateFingerprintsFromFile()
+{
+    string path = "chopin_short.wav";
+    var avHashes = await FingerprintCommandBuilder.Instance
+        .BuildFingerprintCommand()
+        .From(path)
+        .Hash();
+    
+    Console.WriteLine($"Generate hashes {avHashes}");
+}
 ```
 
 With default fingerprinting configuration, a 10-second audio snippet will generate 88 fingerprints.
 These are kept in instances of the `HashedFingerprint` class. 
 
+Notice that the result of a `Hash` method is an instance of the `AVHashes` class, which contains `Audio` and `Video` hashes. 
+Since we are fingerprinting a file that does not contain video frames, the value of the `Video` property will be null.
+If you are interested in Video fingerprints, read how to generate them [here][video-fingerprints-page] 
+
 #### Configuration
 
 Generally, I recommend using library defaults for fingerprint generation and query.
-Nevertheless, if you seek advanced options, the fingerprinting algorithm can be parametrized greatly. 
+Nevertheless, the fingerprinting algorithm can be significantly parametrized if you seek advanced options. 
 
 The most important configuration that impacts how many fingerprints the algorithm generates is **stride**.
 Stride is the distance measured in samples between consecutive fingerprints.
@@ -56,3 +65,4 @@ Read the following [page][save-and-identify] to learn more about saving and retr
 [audio-services]: https://github.com/AddictedCS/soundfingerprinting/wiki/Audio-Services
 [save-and-identify]: https://github.com/AddictedCS/soundfingerprinting/wiki/Save-fingerprints-and-identify-tracks
 [query-command-config-page]: https://github.com/AddictedCS/soundfingerprinting/wiki/Query-Configuration
+[video-fingerprints-page]: https://github.com/AddictedCS/soundfingerprinting/wiki/Video-Fingerprints
