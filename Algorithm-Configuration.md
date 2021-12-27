@@ -1,3 +1,6 @@
+You don't need to change default configuration options unless you are interested in fine-tuning the algorithm to your specific requirements. 
+
+
 The algorithm has two entry points to configure the parameters related to **fingerprints generation** and **fingerprints retrieval**. It is done in the builder objects in the corresponding `WithFingerprintConfig` and `WithQueryConfig` methods. Fingerprints retrieval parameters, defined during `QueryCommand` build, contain fingerprint generation parameters.
 
 * Fingerprinting Configuration
