@@ -1,3 +1,44 @@
+The algorithm has two entry points to configure the parameters related to **fingerprints generation** and **fingerprints retrieval**. It is done in the builder objects in the corresponding `WithFingerprintConfig` and `WithQueryConfig` methods. Fingerprints retrieval parameters, defined during `QueryCommand` build, contain fingerprint generation parameters.
+
+* Fingerprinting Configuration
+```csharp
+FingerprintCommandBuilder.Instance
+            .BuildFingerprintCommand()
+            .From("file.ogg")
+            .WithFingerprintConfig(config =>
+            {
+                // audio configuration
+                config.Audio = new DefaultFingerprintConfiguration();
+                // video configuration
+                config.Video = new DefaultVideoFingerprintConfiguration();
+                return config;
+            });
+```
+* Query Configuration
+```csharp
+QueryCommandBuilder.Instance.BuildQueryCommand()
+            .From("file.ogg")
+            .WithQueryConfig(config =>
+            {
+                // audio configuration
+                config.Audio.FingerprintConfiguration = new DefaultFingerprintConfiguration();
+                // video configuration
+                config.Video.FingerprintConfiguration = new DefaultVideoFingerprintConfiguration();
+                return config;
+            });
+```
+The following properties **must have the same values** during fingerprinting and query for the algorithm to be able to cross match them:
+* `FrequencyRange`
+* `HaarWaveletNorm`
+* `TopWavelets`
+* `SampleRate`
+* `HashingConfig`
+* `GaussianBlurConfiguration`
+* `FrameNormalizationTransform`
+
+### Fingerprinting Configuration options
+
+ 
 ### Query Configuration options
 By default `DefaultQueryConfiguration` class is used to provide parameters for fingerprints generation and matches.
 You can amend the default config, by using the following override.
