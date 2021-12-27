@@ -18,12 +18,12 @@
   * [Create video fingerprints][video-fingerprints]
    
 
-[generate-fingerprints]: https://github.com/AddictedCS/soundfingerprinting/wiki/Generate-Audio-Fingerprints-with-SoundFingerprinting
+[generate-fingerprints]: https://github.com/AddictedCS/soundfingerprinting/wiki/Create-Fingerprints
 [save-and-identify]: https://github.com/AddictedCS/soundfingerprinting/wiki/Save-fingerprints-and-identify-tracks
 [emy-storage]: https://github.com/AddictedCS/soundfingerprinting/wiki/Emy-Storage
 [other-storages]: https://github.com/AddictedCS/soundfingerprinting/wiki/Available-Storages
 [audio-formats]: https://github.com/AddictedCS/soundfingerprinting/wiki/Audio-Services
-[query-configuration-options]: https://github.com/AddictedCS/soundfingerprinting/wiki/Query-Configuration
+[query-configuration-options]: https://github.com/AddictedCS/soundfingerprinting/wiki/Algorithm-Configuration
 [coverage-info]: https://github.com/AddictedCS/soundfingerprinting/wiki/Interpreting-Query-Results
 [realtime-query-command]: https://github.com/AddictedCS/soundfingerprinting/wiki/Realtime-Query-Command
 [video-fingerprints]: https://github.com/AddictedCS/soundfingerprinting/wiki/Video-Fingerprints
