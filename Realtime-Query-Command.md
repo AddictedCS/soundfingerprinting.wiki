@@ -224,11 +224,18 @@ Since samples are captured in an event-driven way, an adapter class `BlockingRea
 
 * `SuccessCallback` - success callback invoked when a match is detected.
 * `ResultEntryFilter` - filters query results before they are emitted in the `SuccessCallback`.
+  * `CompletedRealtimeMatchResultEntryFilter` - keeps the match from getting emitted until it can't continue in the next query. Since realtime queries come in chunks that can partition a match into multiple parts (i.e., a 3-minute song will match 3 times if the length of the query is 1 minute), this filter prevents partitioning, emitting only 1 success entry at the end of the last match. 
   * `TrackMatchLengthEntryFilter` - filters all entries those `TrackCoverageWithPermittedGapsLength` is shorter than the threshold.
-  * `TrackRelativeCoverageLengthEntryFilter` - filters all entries those `TrackRelativeCoverage` is shorter than the threshold.
-* `DidNotPassFilterCallback` - callback invoked for those entries that did not pass the `ResultEntryFilter` (default no op).
-* `ErrorCallback` - callback invoked on an error. The command will continue to execute even when an error occurs. To alert the developer this callback will be invoked.
+  * `TrackRelativeCoverageLengthEntryFilter` - filters all entries those `TrackRelativeCoverage` is shorter than the threshold. An example `0.4` - meaning all tracks that matched less than 40% of their length will be disregarded. Also allows specifying `waitTillCompletion` flag indicating whether to wait till completion before emitting the result (default `true`).
+  * `PassThroughRealtimeResultEntryFilter` - the matches will be emitted immediately once occurred.
+  * `NoPassRealtimeResultEntryFilter` - block all matches from getting emitted.
+* `DidNotPassFilterCallback` - callback invoked for those entries that did not pass the `ResultEntryFilter`.
+* `OngoingResultEntryFilter` - similar to `ResultEntryFilter`, but allows identifying matches before they are complete. As an example, consider a 3-minute long song that will continue to match for the entire 3 minutes before it is propagated to `SuccessCallback`. To be able to detect what's playing right now `OngoingSuccessCallback` and `OngoingResultEntryFilter` have been added. 
+  * `OngoingRealtimeResultEntryFilter` - will emit the result without waiting it to complete. As an example for initialization values `minCoverage = 0.2` and `minTrackLength = 10`, a 1-minute long track will be emitted 6 times in the `OngoingSuccessCallback`.
+* `OngoingSuccessCallback` - callback invoked on entries which pass `OngoingRealtimeResultEntryFilter`.
+* `ErrorCallback` - callback invoked on an error. The command will continue to execute even when an error occurs. To alert the developer this callback will be invoked. If you need to stop querying immediately after an error occured, invoke token cancellation in the callback.
 * `RestoredAfterErrorCallback` - when the command recovers from an error, restore callback will be invoked.
+* `AutomaticSkipDetection` - experimental automatic skip detection is used to identify fast-forwards or backwards skip in the realtime query source (i.e., skip through audio/video player).
 
 There are more properties marked with **Experimental** flag. Those are not listed here and are subject to change in the future.
 
