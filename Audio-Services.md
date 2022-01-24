@@ -26,7 +26,7 @@ To use `FFmpegAudioService` you need to have it installed on the machine that fi
     * Alpine - `apk add ffmpeg`
     * MacOS - `brew install ffmpeg`
 
-   [SoundFingerprinting.Emy][nuget-emy] is free for non-commercial use. Please contact sergiu@emysound.com for details.
+   [SoundFingerprinting.Emy][nuget-emy] is free for non-commercial use. Please contact sergiu@emysound.com for details. Supported FFmpeg versions: `v4.x.x`.
 
 3. `NAudioService` suitable for the Windows environment only. Available via [SoundFingerprinting.Audio.NAudio][naudio] NuGet package. Provides support for *.mp3* audio file processing. MIT licensed.
 
