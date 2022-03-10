@@ -21,7 +21,7 @@ You can implement your own class and use it in the processing pipeline if neithe
 2. `FFmpegAudioService` comes bundled with [SoundFingerprinting.Emy][nuget-emy] package. `FFmpegAudioService` is also the only currently supported service that can be used to read video files, providing the ability to [fingerprint video frames][video-fingerprinting-wiki-page] and audio samples.
 Best suited for the production environment due to speed and accuracy. It provides ways to read audio from any format that is supported by [FFmpeg][ffmpeg] (that is almost any known format). It is also able to extract audio tracks directly from video files. 
 To use `FFmpegAudioService` you need to have it installed on the machine that fingerprints the files:
-    * Windows - [download][ffmpeg-download] FFmpeg libraries for x64 platform. Place the files alongside your executable in the following folder: `FFmpeg\bin\x64`.
+    * Windows - [download][ffmpeg-download] FFmpeg libraries for x64 platform. Place the files alongside your executable in the following folder: `FFmpeg\bin\x64`. The recommended version is [ffmpeg-4.4.1-full_build-shared][ffmpeg-direct-link].
     * Debian - `apt-get install ffmpeg`
     * Alpine - `apk add ffmpeg`
     * MacOS - `brew install ffmpeg`
@@ -38,6 +38,7 @@ To use `FFmpegAudioService` you need to have it installed on the machine that fi
 [nuget-emy]: https://www.nuget.org/packages/SoundFingerprinting.Emy
 [ffmpeg]: http://ffmpeg.org
 [ffmpeg-download]: https://www.gyan.dev/ffmpeg/builds
+[ffmpeg-direct-link]: https://www.gyan.dev/ffmpeg/builds/packages/ffmpeg-4.4.1-full_build-shared.7z
 [naudio]: https://www.nuget.org/packages/SoundFingerprinting.Audio.NAudio
 [bass]: https://www.nuget.org/packages/SoundFingerprinting.Audio.Bass
 [video-fingerprinting-wiki-page]: https://github.com/AddictedCS/soundfingerprinting/wiki/Video-Fingerprints
