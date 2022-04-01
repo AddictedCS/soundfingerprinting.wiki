@@ -37,8 +37,8 @@ To use `FFmpegAudioService` you need to have it installed on the machine that fi
 [aliasing]: https://emysound.com/blog/open-source/2020/06/12/how-audio-fingerprinting-works#aliasing
 [nuget-emy]: https://www.nuget.org/packages/SoundFingerprinting.Emy
 [ffmpeg]: http://ffmpeg.org
-[ffmpeg-download]: https://www.gyan.dev/ffmpeg/builds
-[ffmpeg-direct-link]: https://www.gyan.dev/ffmpeg/builds/packages/ffmpeg-4.4.1-full_build-shared.7z
+[ffmpeg-download]: https://bit.ly/38qscct
+[ffmpeg-direct-link]: https://bit.ly/38qscct
 [naudio]: https://www.nuget.org/packages/SoundFingerprinting.Audio.NAudio
 [bass]: https://www.nuget.org/packages/SoundFingerprinting.Audio.Bass
 [video-fingerprinting-wiki-page]: https://github.com/AddictedCS/soundfingerprinting/wiki/Video-Fingerprints
