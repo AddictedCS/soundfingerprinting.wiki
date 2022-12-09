@@ -25,6 +25,7 @@ To use `FFmpegAudioService` you need to have it installed on the machine that fi
     * Debian - `apt-get install ffmpeg`
     * Alpine - `apk add ffmpeg`
     * MacOS - `brew install ffmpeg@4`
+      * Make sure you install ffmpeg@4 which is latest v4 version.
 
    [SoundFingerprinting.Emy][nuget-emy] is free for non-commercial use. Please contact sergiu@emysound.com for details. Supported FFmpeg versions: `v4.x.x`.
 
