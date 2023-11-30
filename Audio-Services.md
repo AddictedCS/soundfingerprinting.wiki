@@ -31,6 +31,12 @@ To use `FFmpegAudioService` you need to have it installed on the machine that fi
 
    [SoundFingerprinting.Emy][nuget-emy] is free for non-commercial use. Please contact sergiu@emysound.com for details. Supported FFmpeg versions: `v5.x.x` with `SoundFingerprinting.Emy` v9.x and `v4.x.x` with `SoundFingerprinting.Emy` v8.x.
 
+|||||
+| --- | --- | --- | --- |
+| **FFmpeg** | v4 | v5 | v6 |
+| **SoundFingerprinting.Emy** | v8 | v9 | Not Supported |
+
+
 3. `NAudioService` suitable for the Windows environment only. Available via [SoundFingerprinting.Audio.NAudio][naudio] NuGet package. Provides support for *.mp3* audio file processing. MIT licensed.
 
 4. Deprecated `BassAudioService` available for Windows and Unix environment via [SoundFingerprinting.Audio.Bass][bass] NuGet package. Supports multiple audio formats (*.wav*, *.ogg*, *.mp3*, *.flac*). [Bass](http://www.un4seen.com) is free for non-comercial use. Installation details can be found [here](https://github.com/AddictedCS/soundfingerprinting.audio.bass).
