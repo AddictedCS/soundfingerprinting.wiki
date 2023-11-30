@@ -31,7 +31,7 @@ To use `FFmpegAudioService` you need to have it installed on the machine that fi
 
    [SoundFingerprinting.Emy][nuget-emy] is free for non-commercial use. Please contact sergiu@emysound.com for details. Supported FFmpeg versions: `v5.x.x` with `SoundFingerprinting.Emy` v9.x and `v4.x.x` with `SoundFingerprinting.Emy` v8.x.
 
-|||||
+|Version matrix||||
 | --- | --- | --- | --- |
 | **FFmpeg** | v4 | v5 | v6 |
 | **SoundFingerprinting.Emy** | v8 | v9 | Not Supported |
