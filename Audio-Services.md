@@ -36,7 +36,7 @@ To use `FFmpegAudioService` you need to have it installed on the machine that fi
 | 8.x  | 8.x    | 4.x |
 | 9.x  | 9.x    | 5.x |
 | 10.x | 10.x   | 6.x |
-
+| N/A  | N/A    | 7.x |
 
 3. Deprecated `NAudioService` suitable for the Windows environment only. Available via [SoundFingerprinting.Audio.NAudio][naudio] NuGet package. Provides support for *.mp3* audio file processing. MIT licensed.
 
