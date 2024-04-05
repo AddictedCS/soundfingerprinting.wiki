@@ -29,7 +29,7 @@ To use `FFmpegAudioService` you need to have it installed on the machine that fi
       * Make sure you install ffmpeg@5 for `SoundFingerprinting.Emy` v9.x
       * Make sure you install ffmpeg@4 for `SoundFingerprinting.Emy` v8.x
 
-   [SoundFingerprinting.Emy][nuget-emy] is free for non-commercial use. Please contact sergiu@emysound.com for details.
+   [SoundFingerprinting.Emy][nuget-emy] is free for non-commercial use. Please contact sergiu@emysound.com for details. Please follow the below version matrix.
 
 | SoundFingerprinting  | SoundFingerprinting.Emy | FFmpeg |
 | ---- | ------ |-----|
