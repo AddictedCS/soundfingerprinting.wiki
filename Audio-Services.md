@@ -25,9 +25,10 @@ To use `FFmpegAudioService` you need to have it installed on the machine that fi
     * Debian 12 - `apt-get install ffmpeg` (only supported with `SoundFingerprinting.Emy` v9.x)
     * Debian 11 - `apt-get install ffmpeg` (only supported with `SoundFingerprinting.Emy` v8.x)
     * Alpine - `apk add ffmpeg` (verify with `ffmpeg --version` which version is installed).
-    * MacOS - `brew install ffmpeg` 
-      * Make sure you install ffmpeg@5 for `SoundFingerprinting.Emy` v9.x
-      * Make sure you install ffmpeg@4 for `SoundFingerprinting.Emy` v8.x
+    * MacOS - `brew install ffmpeg@6` 
+      * Install ffmpeg@6 for `SoundFingerprinting.Emy` v10.x
+      * Install ffmpeg@5 for `SoundFingerprinting.Emy` v9.x
+      * Install ffmpeg@4 for `SoundFingerprinting.Emy` v8.x
 
    [SoundFingerprinting.Emy][nuget-emy] is free for non-commercial use. Please contact sergiu@emysound.com for details. Please follow the below version matrix.
 
