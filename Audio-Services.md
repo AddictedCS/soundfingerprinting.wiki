@@ -25,8 +25,10 @@ To use `FFmpegAudioService` you need to have it installed on the machine that fi
     * Debian 12 - `apt-get install ffmpeg` (only supported with `SoundFingerprinting.Emy` v9.x)
     * Debian 11 - `apt-get install ffmpeg` (only supported with `SoundFingerprinting.Emy` v8.x)
     * Alpine - `apk add ffmpeg` (verify with `ffmpeg --version` which version is installed).
-    * MacOS - `brew install ffmpeg@6` 
-      * Install ffmpeg@6 for `SoundFingerprinting.Emy` v10.x
+    * MacOS - `brew install ffmpeg` 
+      * Install ffmpeg (default to 8) for `SoundFingerprinting.Emy` v14.x 
+      * Install ffmpeg@7 for `SoundFingerprinting.Emy` v12.x, v13.x 
+      * Install ffmpeg@6 for `SoundFingerprinting.Emy` v10.x, v11.x
       * Install ffmpeg@5 for `SoundFingerprinting.Emy` v9.x
       * Install ffmpeg@4 for `SoundFingerprinting.Emy` v8.x
 
@@ -36,8 +38,9 @@ To use `FFmpegAudioService` you need to have it installed on the machine that fi
 | ---- | ------ |-----|
 | 8.x  | 8.x    | 4.x |
 | 9.x  | 9.x    | 5.x |
-| 10.x | 10.x   | 6.x |
-| N/A  | N/A    | 7.x |
+| 10.x, 11.x | 10.x, 11.x   | 6.x |
+| 12.x, 13.x  | 12.x, 13.x    | 7.x |
+| 14.x  | 14.x    | 8.x |
 
 3. Deprecated `NAudioService` suitable for the Windows environment only. Available via [SoundFingerprinting.Audio.NAudio][naudio] NuGet package. Provides support for *.mp3* audio file processing. MIT licensed.
 
