@@ -41,14 +41,17 @@ The `QueryResult` object will contain aggregated result entries (i.e., instances
 
 ### Query result details
 Every `ResultEntry` object will contain the following information:
-- `Track` - a matched track from the datastore
-- `QueryMatchLength` - returns how many query seconds matched the resulting track
-- `QueryMatchStartsAt` - returns time position where the resulting track started to match in the query
-- `TrackMatchStartsAt` - returns time position where the query started to match in the resulting track
-- `TrackStartsAt` - returns an approximation where does the matched track starts, always relative to the query
-- `Confidence` - returns a value between [0, 1]. A value below 0.15 is most probably a false positive. A value bigger than 0.15 is very likely to be an exact match. For good audio quality queries, you can expect to get a confidence > 0.5.
-- `MatchedAt` - returns timestamp shows at what time did the match occurred. Useful for real-time queries.
-
+- `Track` - the matched track from the datastore.
+- `Coverage` - the full description of how the query and the track overlap, see below.
+- `TrackCoverageWithPermittedGapsLength` - how many seconds of the track matched, counting gaps shorter than the permitted gap as matched.
+- `DiscreteTrackCoverageLength` - the distance in seconds from the first to the last matched position in the track, gaps included.
+- `QueryMatchStartsAt` - the position in the query where the track started to match.
+- `TrackMatchStartsAt` - the position in the track where the query started to match.
+- `TrackStartsAt` - where the track would start relative to the query (`QueryMatchStartsAt - TrackMatchStartsAt`); negative when the query begins inside the track.
+- `QueryLength` - the length of the query in seconds.
+- `Confidence` - a value in [0, 1]. Below 0.15 is most probably a false positive; above 0.15 is very likely an exact match. Good quality queries reach a confidence above 0.5.
+- `Score` - the similarity count (hash votes) between the query match and the track; useful to rank candidates of the same query, not comparable across queries of different lengths.
+- `MatchedAt` - the timestamp at which the match occurred, derived from `AudioSamples.RelativeTo` and `QueryMatchStartsAt`. Useful for realtime queries.
 
 #### Coverage object describing all the details about the match
 
@@ -60,12 +63,15 @@ Track A        -------------------------------------------
 Matched        -------     ------           --------------
 Time (sec)     0     5     7   10           15          30
 ```
-Permitted Gap is a query configuration parameter, default value = `2.5`.
+Permitted gap is a query configuration parameter (`QueryConfiguration.PermittedGap`, default `2` seconds); the example below uses `2.5`.
 
-* `TrackCoverageLength = a + b + c = 5 + 3 + 15 = 23`
-* `TrackCoverageWithPermittedGapsLength = a + x + b + c = 5 + 2 + 3 + 15 = 25`
-* `TrackDiscreteCoverageLength = a + x + b + y + c = 5 + 2 + 3 + 5 + 15 = 30`
-* Gap `x` is ignored since it is smaller than permitted gap length (i.e., 2 seconds < 2.5 seconds)
-* `TrackGapsCoverageLength` = 5 seconds
+* `TrackCoverageWithPermittedGapsLength = a + x + b + c = 5 + 2 + 3 + 15 = 25` - gap `x` is shorter than the permitted gap, so it counts as matched; gap `y` is not.
+* `TrackDiscreteCoverageLength = a + x + b + y + c = 5 + 2 + 3 + 5 + 15 = 30` - first to last matched position.
+* `TrackGapsCoverageLength = 5` - the seconds inside the match that are not covered, gap `y`.
+* `TrackRelativeCoverage = TrackCoverageWithPermittedGapsLength / TrackLength` - the share of the track that matched.
+* `TrackMatchStartsAt = 0`, `TrackMatchEndsAt = 30` - the matched region of the track.
+* The query side has the same set: `QueryCoverageWithPermittedGapsLength`, `QueryDiscreteCoverageLength`, `QueryGapsCoverageLength`, `QueryRelativeCoverage`, `QueryMatchStartsAt`, `QueryMatchEndsAt`, `QueryGaps`.
+* `BestPath` - the matched points themselves (`MatchedWith`: query position, track position, score), the raw data every value above is derived from.
+* `BridgedSeconds` - seconds of the match reconstructed by spectral-profile bridging rather than hash matches; `0` unless `SfmMatchStrategy` is set.
 * `TrackGaps` - will contain one entry of `Gap` class with `Start` = 10, `End` = 15.
  

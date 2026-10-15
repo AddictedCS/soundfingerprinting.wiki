@@ -5,11 +5,13 @@ The decoding is done by instances of the following interfaces that you can speci
 * `IAudioService` - used for audio fingerprinting.
   * `SoundFingerprintingAudioService`
   * `FFmpegAudioService`
-  * `NAudioService`
-  * `BassAudioService`
+  * `NAudioService` (deprecated, separate package)
+  * `BassAudioService` (deprecated, separate package)
 * `IVideoService` - used for video fingerprinting.
   * `FFmpegAudioService`
 * `IMediaService` - used for both audio and video fingerprinting.
+  * `FFmpegAudioService`
+* `IRealtimeMediaService` - used by the [realtime query command](Realtime-Query-Command) to read a stream URL in chunks.
   * `FFmpegAudioService`
 
 If neither of these implementations meets your requirements (i.e., none of the classes can decode file formats specific to your use case), you can implement your own class and use it in the processing pipeline.
@@ -19,14 +21,14 @@ If neither of these implementations meets your requirements (i.e., none of the c
 1. `SoundFingerprintingAudioService` comes bundled with the core [SoundFingerprinting][core] library. It supports only [WAV][wav-format] files at the input. This implementation is known to [alias][aliasing] the audio signal during downsampling. You can use this implementation only in testing environments. It is supported in any OS and is MIT-licensed.
 
 2. `FFmpegAudioService` comes bundled with [SoundFingerprinting.Emy][nuget-emy] package. `FFmpegAudioService` is also the only currently supported service that can be used to read video files, providing the ability to [fingerprint video frames][video-fingerprinting-wiki-page] and audio samples.
-Best suited for the production environment due to speed and accuracy. It provides ways to read audio from any format that is supported by [FFmpeg][ffmpeg] (that is almost any known format). It is also able to extract audio tracks directly from video files. 
+Best suited for the production environment due to speed and accuracy. It provides ways to read audio from any format that is supported by [FFmpeg][ffmpeg] (that is almost any known format). It is also able to extract audio tracks directly from video files, and to read live streams (HLS, Icecast, RTMP, MPEG-TS, RTSP) chunk by chunk for the [realtime query command](Realtime-Query-Command). `FFmpegAudioService.SupportedFormats` lists the demuxers of the FFmpeg build that was loaded. 
 To use `FFmpegAudioService` you need to have it installed on the machine that fingerprints the files:
-    * Windows - [download][ffmpeg-download-v6] FFmpeg libraries for x64 platform. Place the files alongside your executable in the following folder: `FFmpeg\bin\x64`. The recommended version is [ffmpeg-6.0-full_build-shared][ffmpeg-direct-link-v6].
+    * Windows - download the FFmpeg *shared* build for x64 that matches the version matrix below from [gyan.dev][ffmpeg-download-windows] and place the DLLs alongside your executable in the folder `FFmpeg\bin\x64`. For `SoundFingerprinting.Emy` 14.x and 15.x that is an 8.x build.
     * Debian 12 - `apt-get install ffmpeg` (only supported with `SoundFingerprinting.Emy` v9.x)
     * Debian 11 - `apt-get install ffmpeg` (only supported with `SoundFingerprinting.Emy` v8.x)
     * Alpine - `apk add ffmpeg` (verify with `ffmpeg --version` which version is installed).
     * MacOS - `brew install ffmpeg` 
-      * Install ffmpeg (default to 8) for `SoundFingerprinting.Emy` v14.x 
+      * Install ffmpeg (defaults to 8) for `SoundFingerprinting.Emy` v14.x and v15.x 
       * Install ffmpeg@7 for `SoundFingerprinting.Emy` v12.x, v13.x 
       * Install ffmpeg@6 for `SoundFingerprinting.Emy` v10.x, v11.x
       * Install ffmpeg@5 for `SoundFingerprinting.Emy` v9.x
@@ -40,7 +42,7 @@ To use `FFmpegAudioService` you need to have it installed on the machine that fi
 | 9.x  | 9.x    | 5.x |
 | 10.x, 11.x | 10.x, 11.x   | 6.x |
 | 12.x, 13.x  | 12.x, 13.x    | 7.x |
-| 14.x  | 14.x    | 8.x |
+| 14.x, 15.x  | 14.x, 15.x    | 8.x |
 
 3. Deprecated `NAudioService` suitable for the Windows environment only. Available via [SoundFingerprinting.Audio.NAudio][naudio] NuGet package. Provides support for *.mp3* audio file processing. MIT licensed.
 
@@ -51,6 +53,7 @@ To use `FFmpegAudioService` you need to have it installed on the machine that fi
 [aliasing]: https://emysound.com/blog/open-source/2020/06/12/how-audio-fingerprinting-works#aliasing
 [nuget-emy]: https://www.nuget.org/packages/SoundFingerprinting.Emy
 [ffmpeg]: http://ffmpeg.org
+[ffmpeg-download-windows]: https://github.com/GyanD/codexffmpeg/releases
 [ffmpeg-download-v4]: https://github.com/GyanD/codexffmpeg/releases/tag/4.4.1
 [ffmpeg-download-v5]: https://github.com/GyanD/codexffmpeg/releases/tag/5.1.2
 [ffmpeg-download-v6]: https://github.com/GyanD/codexffmpeg/releases/tag/6.0

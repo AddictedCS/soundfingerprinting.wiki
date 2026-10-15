@@ -43,7 +43,7 @@ public void StartQueryingFromFiles(IAsyncEnumerable<string> files, CancellationT
             };
 
             // configure result entry filter
-            config.ResultEntryFilter = new TrackMatchLengthEntryFilter(5d);
+            config.ResultEntryFilter = new TrackCoverageLengthEntryFilter(5d, waitTillCompletion: true);
             return config;
         })
         .UsingServices(modelService, mediaService)
@@ -52,7 +52,7 @@ public void StartQueryingFromFiles(IAsyncEnumerable<string> files, CancellationT
 ```
 This will start a query that will continue until the cancellation token is invoked.
 Similarly, you can provide the list of already downsampled `AudioSamples`, by using the appropriate overload. 
-Make sure the audio samples adhere to the format required by the algorithm: mono audio, sampled at 5512 Hz.
+Make sure the audio samples adhere to the format required by the algorithm: mono audio, sampled at 5512 Hz. Other overloads accept `IAsyncEnumerable<StreamingFile>` (a file path with its capture time), `IAsyncEnumerable<AVTrack>` (decoded audio and video) and `IAsyncEnumerable<AVHashes>` (fingerprints generated elsewhere, for example on an edge device that only ships hashes).
 
 Notice how we pass a `SuccessCallback` to capture successful matches and `ResultEntryFilter` to filter false positives. 
 
@@ -87,7 +87,7 @@ public void StartQueryingRealtimeSource(CancellationToken cancellationToken)
         .From(url, chunkLength: 60, MediaType.Audio)
         .WithRealtimeQueryConfig(config =>
         {
-            config.ResultEntryFilter = new TrackMatchLengthEntryFilter(5d);
+            config.ResultEntryFilter = new TrackCoverageLengthEntryFilter(5d, waitTillCompletion: true);
             config.SuccessCallback = result => Console.WriteLine($"Found {result.ResultEntries.Count()} matches");
             config.ErrorCallback = (exception, _) => Console.WriteLine($"An exception occured while querying the data source: {exception.Message}");
             config.RestoredAfterErrorCallback = () => Console.WriteLine("Query connection re-established");
@@ -109,6 +109,29 @@ Things to understand:
 * Queries will be generated every 60 seconds, after getting captured from the source stream.
 * The query thread will continue until the cancellation token is not canceled.
 * Matches will be relative to the `DateTime.UtcNow`, to be able to correctly identify the match time relative to the universal time.
+
+
+#### How the stream is read
+
+`From(url, chunkLength, mediaType)` hands the URL to the media service passed in `UsingServices`. `FFmpegAudioService.ReadAVTrackFromRealtimeSource` opens the URL with FFmpeg, so any container and codec FFmpeg can demux works (HLS, Icecast/SHOUTcast MP3 or AAC, RTMP, MPEG-TS over HTTP or UDP, RTSP). The decoded audio is downsampled to 5512 Hz mono, and every `chunkLength` seconds one `AudioSamples` chunk is yielded, stamped with `RelativeTo`, the UTC time at which the chunk was captured. Each chunk is fingerprinted and queried on arrival, and consecutive chunks that match the same track are stitched into one result entry, so a match is not cut at chunk boundaries.
+
+Choosing `chunkLength`:
+* It is the detection latency: a match is at the earliest reported one chunk after it starts.
+* It bounds the stride of the query loop. A 30 second ad in a 60 second chunk is identified from one query; in 5 second chunks it is accumulated over six.
+* It does not limit the length of a match. A 28 minute program is one result entry whatever the chunk length.
+* Values between 5 and 60 seconds work well; the examples in this page use 60.
+
+What happens when the stream or the storage fails:
+* A read error on the URL, or a failed query against `IModelService`, invokes `ErrorCallback` with the exception and the hashes that could not be queried. The command does not stop.
+* The hashes are kept in `OfflineStorage` (default `EmptyOfflineStorage`, which keeps nothing; implement `IOfflineStorage` to buffer them on disk) and are queried again, in order, once the connection is restored. `RestoredAfterErrorCallback` fires at that point.
+* Retries follow `ErrorBackoffPolicy` (default `RandomExponentialBackoffPolicy`).
+* Between chunks the command waits according to `DelayStrategy`; the default `RandomDelayStrategy(1, 5)` spreads queries from many monitors over time.
+
+Recommended settings for broadcast monitoring:
+* `ResultEntryFilter = new TrackCoverageLengthEntryFilter(seconds, waitTillCompletion: true)` or `new TrackRelativeCoverageEntryFilter(0.4, waitTillCompletion: true)`, so one airing is reported once, when it ends. Combine both with `ChainedRealtimeEntryFilter` when you need a relative bar for short tracks and an absolute one for long tracks.
+* `OngoingEntryStalenessCeiling = 120` when the storage holds long tracks (programs, episodes). Without it a few seconds that brush against a 28 minute track keep that entry open for the remaining 28 minutes.
+* `SeamJumpPolicy = SeamJumpPolicy.NewOccurrenceAbove(120)` when stored tracks can repeat their own audio, for example programs that contain their advertising spots. See [Realtime Seam Jump Policy](Realtime-Seam-Jump-Policy).
+* Keep `IncludeQueryHashesInResponse = false` unless you need the query fingerprints in `AVQueryResult.QueryHashes`; they are large.
 
 ### Query from a microphone
 Below is a short example of a program that queries the underlying `IModelService` using samples captured over the microphone.
@@ -183,7 +206,7 @@ class Program
             .WithRealtimeQueryConfig(config =>
             {
                 // match only those entries got at least 5 seconds of query match
-                config.ResultEntryFilter = new TrackMatchLengthEntryFilter(5d);
+                config.ResultEntryFilter = new TrackCoverageLengthEntryFilter(5d, waitTillCompletion: true);
 
                 // provide a success callback that will be invoked for matches that pass the result entry filter
                 config.SuccessCallback = result =>
@@ -222,20 +245,26 @@ Since samples are captured in an event-driven way, an adapter class `BlockingRea
 ## Realtime configuration options
 `RealtimeQueryCommand` can be configured similar to `QueryCommand`, as it supersedes the number of available [options][query-configuration-options] for configuration. Below are listed additional options that you may want to fine-tune for your application.
 
-* `SuccessCallback` - success callback invoked when a match is detected.
-* `ResultEntryFilter` - filters query results before they are emitted in the `SuccessCallback`.
-  * `CompletedRealtimeMatchResultEntryFilter` - keeps the match from getting emitted until it can't continue in the next query. Since realtime queries come in chunks that can partition a match into multiple parts (i.e., a 3-minute song will match 3 times if the length of the query is 1 minute), this filter prevents partitioning, emitting only 1 success entry at the end of the last match. 
-  * `TrackMatchLengthEntryFilter` - filters all entries those `TrackCoverageWithPermittedGapsLength` is shorter than the threshold.
-  * `TrackRelativeCoverageLengthEntryFilter` - filters all entries those `TrackRelativeCoverage` is shorter than the threshold. An example `0.4` - meaning all tracks that matched less than 40% of their length will be disregarded. Also allows specifying `waitTillCompletion` flag indicating whether to wait till completion before emitting the result (default `true`).
-  * `PassThroughRealtimeResultEntryFilter` - the matches will be emitted immediately once occurred.
-  * `NoPassRealtimeResultEntryFilter` - block all matches from getting emitted.
-* `DidNotPassFilterCallback` - callback invoked for those entries that did not pass the `ResultEntryFilter`.
-* `OngoingResultEntryFilter` - similar to `ResultEntryFilter`, but allows identifying matches before they are complete. As an example, consider a 3-minute long song that will continue to match for the entire 3 minutes before it is propagated to `SuccessCallback`. To be able to detect what's playing right now `OngoingSuccessCallback` and `OngoingResultEntryFilter` have been added. 
-  * `OngoingRealtimeResultEntryFilter` - will emit the result without waiting it to complete. As an example for initialization values `minCoverage = 0.2` and `minTrackLength = 10`, a 1-minute long track will be emitted 6 times in the `OngoingSuccessCallback`.
-* `OngoingSuccessCallback` - callback invoked on entries which pass `OngoingRealtimeResultEntryFilter`.
-* `ErrorCallback` - callback invoked on an error. The command will continue to execute even when an error occurs. To alert the developer this callback will be invoked. If you need to stop querying immediately after an error occured, invoke token cancellation in the callback.
-* `RestoredAfterErrorCallback` - when the command recovers from an error, restore callback will be invoked.
-* `AutomaticSkipDetection` - experimental automatic skip detection is used to identify fast-forwards or backwards skip in the realtime query source (i.e., skip through audio/video player).
+* `SuccessCallback` - invoked with an `AVQueryResult` for the entries that pass `ResultEntryFilter`.
+* `ResultEntryFilter` - decides which result entries reach `SuccessCallback`, and when. Every filter takes a `waitTillCompletion` flag: `true` holds the entry until it can no longer continue in the next chunk, so a track that spans several chunks is reported once with its full coverage; `false` reports it as soon as the bar is met.
+  * `TrackCoverageLengthEntryFilter(secondsThreshold, waitTillCompletion)` - passes entries whose `TrackCoverageWithPermittedGapsLength` is above the threshold in seconds.
+  * `TrackRelativeCoverageEntryFilter(coverage, waitTillCompletion)` - passes entries whose `TrackRelativeCoverage` is at or above the threshold. `0.4` means that tracks matched over less than 40% of their length are disregarded.
+  * `ChainedRealtimeEntryFilter(filters)` - passes an entry when any filter in the chain passes it (an OR). Typical: relative coverage 0.4 OR 10 seconds, so short and long tracks each get a sensible bar.
+  * `CompletedRealtimeMatchResultEntryFilter` - passes every entry, but only once it can no longer continue. Use it when you want everything, without partial matches.
+  * `PassThroughRealtimeResultEntryFilter` - passes every entry immediately.
+  * `NoPassRealtimeResultEntryFilter` - blocks everything; useful together with `OngoingCallback` when only the live view matters.
+* `DidNotPassFilterCallback` - invoked for the entries that `ResultEntryFilter` rejected, with the same `AVQueryResult` shape.
+* `OngoingResultEntryFilter` and `OngoingCallback` - the "what is playing right now" view. Entries that are still accumulating are passed through `OngoingResultEntryFilter` after every chunk, and `OngoingCallback(streamId, entries)` receives the ones that pass. Use a filter with `waitTillCompletion: false` here, for example `new ChainedRealtimeEntryFilter([new TrackRelativeCoverageEntryFilter(0.2, false), new TrackCoverageLengthEntryFilter(5, false)])`. Defaults: `PassThroughRealtimeResultEntryFilter` and a callback that does nothing.
+* `ErrorCallback` - invoked with the exception and the `AVHashes` that could not be queried. The command keeps running; cancel the token inside the callback to stop.
+* `RestoredAfterErrorCallback` - invoked when the first query after an error succeeds.
+* `OfflineStorage` - `IOfflineStorage` that keeps the hashes generated while queries fail; they are queried again once the connection is restored. Default `EmptyOfflineStorage` keeps nothing.
+* `ErrorBackoffPolicy` - delay between retries after an error. Default `RandomExponentialBackoffPolicy`.
+* `DelayStrategy` - delay between consecutive queries. Default `RandomDelayStrategy(1, 5)` seconds.
+* `OngoingEntryStalenessCeiling` - the longest non-matching stretch, in seconds, that an accumulating entry may bridge before it completes. Default unbounded (the entry waits for the remaining track length). Set it when the storage holds long tracks.
+* `SeamJumpPolicy` - what to do when the track position jumps ahead of the stream between two consecutive chunks: `Stitch` (default), `SourceSkip` for a source that seeks, or `NewOccurrenceAbove(seconds)` for a continuous source matched against tracks that repeat their own audio. See [Realtime Seam Jump Policy](Realtime-Seam-Jump-Policy).
+* `AutomaticSkipDetection` - obsolete shorthand for `SeamJumpPolicy`: `true` selects `SourceSkip`, `false` selects `Stitch`.
+* `IncludeQueryHashesInResponse` - whether `AVQueryResult.QueryHashes` carries the fingerprints of the chunks that produced the result. Default `true`; set `false` for long-running monitors to save memory.
+* `QueryConfiguration` - the `AVQueryConfiguration` used for every chunk (stride, threshold votes, permitted gap, meta field filters); see [Algorithm configuration][query-configuration-options].
 
 There are more properties marked with **Experimental** flag. Those are not listed here and are subject to change in the future.
 
